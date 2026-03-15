@@ -1,0 +1,253 @@
+/* =========================================
+   Insights — Stat Cards Grid
+   ========================================= */
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background-color: var(--background-color);
+    border: 1px solid var(--sidebar-border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card.alert {
+    border-left: 3px solid #ef4444;
+}
+
+html.dark .stat-card {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.stat-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sidebar-text);
+    font-weight: 600;
+}
+
+.stat-value {
+    margin: 0 0 0.25rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-color);
+}
+
+.stat-value.safe   { color: var(--color-safe, #16a34a); }
+.stat-value.warn   { color: #eab308; }
+.stat-value.danger  { color: var(--color-danger, #ef4444); }
+
+.stat-detail {
+    font-size: 0.82rem;
+    color: var(--sidebar-text);
+}
+
+/* =========================================
+   Insights — Empty State
+   ========================================= */
+.insights-empty {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--sidebar-bg);
+    border: 1px dashed var(--sidebar-border);
+    border-radius: 12px;
+    color: var(--sidebar-text);
+    margin-bottom: 2rem;
+}
+
+/* =========================================
+   Spending Breakdown
+   ========================================= */
+.breakdown-card {
+    margin-bottom: 2rem;
+}
+
+.breakdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.breakdown-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.breakdown-name {
+    min-width: 100px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-color);
+    text-transform: capitalize;
+}
+
+.breakdown-bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--sidebar-bg);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.breakdown-bar-fill {
+    height: 100%;
+    background: var(--nav-title-color);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+.breakdown-amount {
+    min-width: 80px;
+    text-align: right;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.breakdown-pct {
+    min-width: 36px;
+    text-align: right;
+    font-size: 0.78rem;
+    color: var(--sidebar-text);
+}
+
+/* =========================================
+   Ask AI Section
+   ========================================= */
+.ask-card {
+    margin-bottom: 2rem;
+}
+
+.ask-meta {
+    font-size: 0.82rem;
+    color: var(--sidebar-text);
+    margin: -0.5rem 0 1rem;
+}
+
+.ask-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+.ask-form input {
+    flex: 1;
+    padding: 0.7rem 1rem;
+    font-size: 0.92rem;
+    font-family: inherit;
+    border: 1px solid var(--sidebar-border);
+    border-radius: 8px;
+    background: var(--sidebar-bg);
+    color: var(--text-color);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.ask-form input:focus {
+    border-color: var(--nav-title-color);
+}
+
+.ask-form .add-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ── Suggestion Chips ── */
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.suggestion-chip {
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border: 1px solid var(--sidebar-border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--sidebar-text);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.suggestion-chip:hover {
+    background: var(--sidebar-hover-bg);
+    border-color: var(--nav-title-color);
+    color: var(--text-color);
+}
+
+/* ── AI Response ── */
+.ai-response {
+    margin-top: 1.25rem;
+    border: 1px solid var(--sidebar-border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.ai-response-header {
+    padding: 0.6rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--sidebar-text);
+    background: var(--sidebar-bg);
+    border-bottom: 1px solid var(--sidebar-border);
+}
+
+.ai-response-body {
+    padding: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--text-color);
+}
+
+.ai-response-body p {
+    margin: 0 0 0.4rem;
+}
+
+.ai-response-body p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   Mobile
+   ========================================= */
+@media (max-width: 600px) {
+    .insights-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ask-form {
+        flex-direction: column;
+    }
+
+    .breakdown-name {
+        min-width: 70px;
+    }
+
+    .breakdown-amount {
+        min-width: 60px;
+    }
+}
+
+@media (max-width: 400px) {
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+}

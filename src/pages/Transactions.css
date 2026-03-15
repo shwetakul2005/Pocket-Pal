@@ -1,0 +1,772 @@
+/* Container to keep things aligned */
+/* =========================================
+   1. Local Utilities (Money Colors)
+   ========================================= */
+:root {
+  /* These are specific to transactions, so we define them here.
+     We use standard accessible colors that look good on both 
+     white and dark backgrounds. */
+  --money-income: #16a34a; /* Green */
+  --money-expense: #ef4444; /* Red */
+}
+
+/* =========================================
+   2. Header & Stats Section
+   ========================================= */
+.transactions-header {
+  margin-bottom: 2rem;
+}
+
+.transactions-header h1 {
+  /* Uses main text color from layout.css */
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
+.balance-stats h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  /* Uses the slightly softer text color from the sidebar variables */
+  color: var(--sidebar-text); 
+  margin-bottom: 0.25rem;
+}
+
+/* "Add New" Button - Adapts to Theme */
+.btn-add-transaction {
+  /* This automatically becomes Blue in Light mode and Green in Dark mode */
+  background-color: var(--nav-title-color); 
+  color: #fff; /* White text always looks good on your dark blue/green buttons */
+  
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: opacity 0.2s ease;
+}
+
+/* Specific tweak for Dark Mode button text if needed (Optional) */
+html.dark .btn-add-transaction {
+  color: var(--background-color); /* Black text on the bright green button */
+}
+
+.btn-add-transaction:hover {
+  opacity: 0.9;
+}
+
+/* =========================================
+   3. The Grid Layout (Fixes Alignment)
+   ========================================= */
+.transactions-grid {
+  display: grid;
+  /* MAGIC FIX: 
+     Creates columns that are at least 300px wide. 
+     If the screen is wide, it fits more columns.
+     If narrow, it stacks them.
+  */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  
+  /* Adds space between the cards */
+  gap: 1.5rem; 
+  
+  /* Adds breathing room at the bottom of the page */
+  padding-bottom: 3rem; 
+}
+
+/* =========================================
+   4. Transaction Card Styling
+   ========================================= */
+.t-card {
+  /* Background matches the page */
+  background-color: var(--background-color);
+  
+  /* Border uses your theme's sidebar border color */
+  border: 1px solid var(--sidebar-border);
+  
+  border-radius: 12px;
+  padding: 1.5rem;
+  
+  /* Flexbox to align content and push Delete button to bottom */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  
+  /* Smooth transition for hover effects */
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover Effect */
+.t-card:hover {
+  transform: translateY(-4px);
+  /* On hover, border turns to the Theme Color (Blue or Green) */
+  border-color: var(--nav-title-color); 
+  /* Uses sidebar hover background for a subtle highlight */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+html.dark .t-card:hover {
+   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+/* Card Content */
+.t-card h3 {
+  font-size: 1.2rem;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+  text-transform: capitalize;
+}
+
+.t-amount {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* Utility classes for amounts */
+.income-text { color: var(--money-income); }
+.expense-text { color: var(--money-expense); }
+
+.t-details {
+  margin-bottom: 1.5rem;
+}
+
+.t-details p {
+  font-size: 0.9rem;
+  /* Uses sidebar text color for metadata (Date/Category) */
+  color: var(--sidebar-text);
+  margin-bottom: 0.25rem;
+}
+
+/* =========================================
+   5. Delete Button
+   ========================================= */
+.btn-delete {
+  background-color: transparent;
+  color: var(--money-expense); /* Red text */
+  border: 1px solid var(--money-expense);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-delete:hover {
+  background-color: var(--money-expense);
+  color: white;
+}
+
+
+.transaction-actions-row {
+    display: flex;
+    justify-content: flex-end; /* Align 'Add New' to the right */
+    margin-bottom: 1rem;
+}
+
+
+/* The Trigger Button */
+.add-btn {
+    background-color: var(--nav-title-color); /* Matches your theme Green/Blue */
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.add-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+/* Optional: Smooth fade-in animation for the form */
+.form-wrapper {
+    animation: slideDown 0.3s ease-out forwards;
+    margin-bottom: 2rem;
+}
+
+.center-form {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   Controls Container (Search + Filter + Buttons)
+   ========================================= */
+.controls-wrapper {
+  display: flex;
+  flex-wrap: wrap; /* Allows items to stack on mobile */
+  align-items: center;
+  gap: 1rem;
+  
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--sidebar-border); /* Subtle divider */
+}
+
+/* =========================================
+   Inputs & Selects
+   ========================================= */
+.search-box, 
+.filter-box {
+  flex: 1; /* These take up available space */
+  min-width: 200px;
+}
+
+/* Shared style for Input and Select to match Theme */
+.search-box input,
+.filter-box select {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  
+  /* Theme Variables */
+  background-color: var(--background-color);
+  color: var(--text-color);
+  border: 1px solid var(--sidebar-border);
+  border-radius: 8px;
+  
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.search-box input:focus,
+.filter-box select:focus {
+  border-color: var(--nav-title-color); /* Theme color focus */
+  box-shadow: 0 0 0 3px var(--sidebar-active-bg);
+}
+
+/* Fix for Select dropdown icon color in some browsers */
+.filter-box select {
+  cursor: pointer;
+}
+
+/* =========================================
+   Filter Buttons (Type)
+   ========================================= */
+.type-btns {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-filter {
+  padding: 0.65rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  /* Default State (Ghost Button) */
+  background-color: transparent;
+  border: 1px solid var(--sidebar-border);
+  color: var(--sidebar-text);
+}
+
+.btn-filter:hover {
+  background-color: var(--sidebar-hover-bg);
+  color: var(--text-color);
+}
+
+/* Specific Colors for Income/Expense */
+
+/* ALL Button */
+.btn-filter.all:hover {
+  border-color: var(--nav-title-color);
+  color: var(--nav-title-color);
+}
+
+/* INCOME Button */
+.btn-filter.income:hover {
+  border-color: #16a34a; /* Green */
+  color: #16a34a;
+  background-color: rgba(22, 163, 74, 0.05); /* Tiny green tint */
+}
+html.dark .btn-filter.income:hover {
+  border-color: #54C750;
+  color: #54C750;
+}
+
+/* EXPENSE Button */
+.btn-filter.expense:hover {
+  border-color: #dc2626; /* Red */
+  background-color: rgba(220, 38, 38, 0.05); /* Tiny red tint */
+  color: #dc2626;
+}
+html.dark .btn-filter.expense:hover {
+  border-color: #ff6b6b;
+  color: #ff6b6b;
+}
+
+/* =========================================
+   Active Button States
+   ========================================= */
+
+/* General Active Styling (removes border, creates fill) */
+.btn-filter.active {
+    border-color: transparent;
+    color: #ffffff; /* White text usually looks best on filled buttons */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px); /* Slight pop effect */
+}
+
+/* 1. "All" Button Active -> Uses Theme Color */
+.btn-filter.all.active {
+    background-color: var(--nav-title-color);
+}
+/* Dark Mode text fix for the bright green button */
+html.dark .btn-filter.all.active {
+    color: var(--background-color); 
+}
+
+
+/* 2. "Income" Button Active -> Uses Green */
+.btn-filter.income.active {
+    background-color: #16a34a; /* Standard Green */
+    color: white;
+}
+html.dark .btn-filter.income.active {
+    background-color: #54C750; /* Bright Neon Green */
+    color: #000; /* Dark text for contrast */
+}
+
+
+/* 3. "Expense" Button Active -> Uses Red */
+.btn-filter.expense.active {
+    background-color: #dc2626; /* Standard Red */
+    /* color:black */
+    color: white;
+}
+html.dark .btn-filter.expense.active {
+    background-color: #ff6b6b; /* Soft Red */
+    color: #000;
+}
+
+/* =========================================
+   Mobile Responsiveness
+   ========================================= */
+@media (max-width: 768px) {
+  .controls-wrapper {
+    flex-direction: column;
+    align-items: stretch; /* Stretch inputs to full width */
+    gap: 0.75rem;
+  }
+  
+  .type-btns {
+    width: 100%;
+    justify-content: space-between; /* Spread buttons evenly */
+  }
+  
+  .btn-filter {
+    flex: 1; /* Buttons share equal width */
+    text-align: center;
+  }
+}
+
+/* =========================================
+   Wrapper Container
+   ========================================= */
+.date-picker-wrapper {
+  position: relative;
+  /* Ensure the dropdown positions relative to this wrapper */
+}
+
+.date-picker-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 100;
+  
+  /* Make it look like a card */
+  background: var(--background-color);
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--sidebar-border);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================
+   Library Overrides (React-Date-Range)
+   ========================================= */
+
+/* 1. Main Backgrounds */
+.rdrCalendarWrapper, 
+.rdrDateRangeWrapper {
+  background-color: var(--background-color) !important;
+  color: var(--text-color) !important;
+  border-radius: 8px;
+}
+
+/* 2. Top Display (Start Date - End Date) */
+.rdrDateDisplayWrapper {
+  background-color: transparent !important;
+}
+
+.rdrDateDisplayItem {
+  background-color: var(--sidebar-bg) !important; /* Greyish bg */
+  border: 1px solid var(--sidebar-border) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.rdrDateDisplayItem input {
+  color: var(--text-color) !important;
+  font-family: 'Inter', sans-serif !important; /* Match your font */
+  font-weight: 600;
+}
+
+.rdrDateDisplayItemActive {
+  border-color: var(--nav-title-color) !important; /* Highlight active input */
+}
+
+/* 3. Month & Year Controls */
+.rdrMonthAndYearWrapper {
+  padding-top: 10px !important;
+  height: 50px !important;
+}
+
+.rdrMonthAndYearPickers select {
+  color: var(--text-color) !important;
+  background: transparent !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600;
+}
+
+.rdrMonthAndYearPickers select:hover {
+  background-color: var(--sidebar-hover-bg) !important;
+}
+
+/* Navigation Arrows */
+.rdrNextPrevButton {
+  background-color: var(--sidebar-bg) !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+}
+
+.rdrNextPrevButton:hover {
+  background-color: var(--nav-title-color) !important;
+}
+
+.rdrNextPrevButton:hover i {
+  border-color: #fff !important; /* Arrow turns white on hover */
+}
+
+/* 4. The Calendar Grid (Days) */
+.rdrMonth {
+  padding: 0 1rem 1rem 1rem !important;
+}
+
+.rdrWeekDay {
+  color: var(--sidebar-text) !important; /* Muted text for Mon/Tue/Wed */
+  font-weight: 600 !important;
+}
+
+/* Day Numbers */
+.rdrDayNumber span {
+  color: var(--text-color) !important;
+  font-weight: 500 !important;
+}
+
+/* Passive Days (Next/Prev month) */
+.rdrDayPassive .rdrDayNumber span {
+  color: var(--sidebar-text) !important;
+  opacity: 0.5;
+}
+
+/* 5. The Selection Color (The Magic Part) */
+
+/* The solid start and end circles */
+.rdrStartEdge, 
+.rdrEndEdge {
+  background: var(--nav-title-color) !important; /* Uses your Theme Blue/Green */
+}
+
+/* The faint color in between the range */
+.rdrInRange {
+  background: var(--nav-title-color) !important;
+  opacity: 0.1 !important; /* Make it very faint so numbers are readable */
+  color: var(--nav-title-color) !important;
+}
+
+/* Text color when selected */
+.rdrDay:not(.rdrDayPassive) .rdrInRange ~ .rdrDayNumber span, 
+.rdrDay:not(.rdrDayPassive) .rdrStartEdge ~ .rdrDayNumber span, 
+.rdrDay:not(.rdrDayPassive) .rdrEndEdge ~ .rdrDayNumber span {
+  color: var(--text-color) !important; /* Keep text readable */
+}
+
+/* Fix for white text on the solid edges */
+.rdrSelected, 
+.rdrStartEdge, 
+.rdrEndEdge {
+  color: #fff !important; /* Force white text on the blue/green bubbles */
+}
+.rdrStartEdge .rdrDayNumber span, 
+.rdrEndEdge .rdrDayNumber span {
+    color: #fff !important;
+}
+
+/* =========================================
+   DARK MODE SPECIFICS
+   ========================================= */
+html.dark .rdrDateDisplayItem {
+  background-color: #000 !important; /* Darker input box */
+}
+
+html.dark .rdrNextPrevButton i {
+  border-color: #fff !important; /* White arrows by default in dark mode */
+}
+
+/* In Dark mode, the "In Range" color needs to be brighter/more visible */
+html.dark .rdrInRange {
+  opacity: 0.2 !important; 
+}
+/* =========================================
+   1. Container Constraints
+   ========================================= */
+.dateRangeSelector {
+  /* No longer used explicitly as wrapper, but kept for Fallback */
+  display: flex;
+  justify-content: center; margin-bottom: 2rem; padding: 0; background: transparent; box-shadow: none; border: none;
+}
+
+/* =========================================
+   2. Compact Overrides (The Fix)
+   ========================================= */
+
+/* Shrink the main font size - this cascades to em-based sizes */
+.rdrCalendarWrapper {
+  font-size: 12px !important; /* Default is often 16px, this shrinks everything */
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2) !important; /* Add shadow here instead */
+  overflow: hidden; /* clean corners */
+}
+
+/* Shrink the Sidebar (Today, Yesterday, etc.) */
+.rdrDefinedRangesWrapper {
+  width: 120px !important; /* Make sidebar narrower */
+  font-size: 11px !important;
+  border-right: 1px solid var(--sidebar-border) !important;
+}
+
+.rdrStaticRange {
+    border-bottom: 1px solid var(--sidebar-border) !important;
+    padding: 0 10px !important;
+}
+
+.rdrStaticRangeLabel {
+    padding: 8px 10px !important; /* Less padding = shorter list */
+}
+
+/* Shrink the Month View Width */
+.rdrMonth {
+  width: 260px !important; /* Force the calendar to be narrower */
+  padding: 0 0.5rem 0.5rem 0.5rem !important;
+}
+
+/* Make the Day Cells Smaller */
+.rdrDay {
+  height: 32px !important; /* Default is usually ~45px */
+  line-height: 32px !important;
+}
+
+.rdrDayNumber span {
+    font-size: 0.9rem !important; /* Smaller numbers */
+}
+
+/* Adjust the Top Input Area (Start Date - End Date) */
+.rdrDateDisplayWrapper {
+    margin: 0.5rem !important;
+}
+
+.rdrDateDisplayItem {
+    padding: 0.2rem 0.5rem !important; /* Tighter inputs */
+}
+
+.rdrDateDisplayItem input {
+    font-size: 0.9rem !important;
+}
+
+/* =========================================
+   3. Dark Mode Fixes (Ensure visibility)
+   ========================================= */
+html.dark .rdrDefinedRangesWrapper {
+    background-color: #252525 !important; /* Slightly lighter than pure black */
+    border-right-color: #3E3F3E !important;
+}
+
+html.dark .rdrStaticRange:hover,
+html.dark .rdrStaticRange.rdrStaticRangeSelected {
+    background-color: var(--nav-title-color) !important; /* Green highlight */
+    color: #000 !important;
+}
+
+html.dark .rdrStaticRange {
+    background-color: transparent !important;
+    color: var(--sidebar-text) !important;
+}
+
+
+/* =========================================
+   1. Page Layout & Spacing
+   ========================================= */
+.transactions-page-wrapper {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* =========================================
+   2. Balance Stats (Hero Section)
+   ========================================= */
+.balance-stats {
+    background-color: var(--background-color);
+    border: 1px solid var(--sidebar-border);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-around; /* Distributes balance and expense */
+    align-items: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.balance-stats h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--sidebar-text);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Specific highlight for the money amounts */
+.balance-stats h2::after {
+    content: ""; /* This space is handled by the JS variables */
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-color);
+}
+
+/* =========================================
+   3. Control Center (Search & Filters)
+   ========================================= */
+.controls-wrapper {
+    background-color: var(--sidebar-bg); /* Subtle contrast */
+    padding: 1.5rem;
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid var(--sidebar-border);
+}
+
+/* Make search box the dominant element */
+.search-box {
+    flex: 2; 
+    min-width: 250px;
+}
+
+.filter-box {
+    flex: 1;
+    min-width: 180px;
+}
+
+.type-btns {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end; /* Align buttons to the right */
+    gap: 0.5rem;
+}
+
+/* =========================================
+   4. Action Buttons (Toggle Form / Calendar)
+   ========================================= */
+.transaction-container {
+    display: flex;
+    justify-content: flex-end; /* Align 'Add New' to the right */
+    margin-bottom: 1rem;
+}
+
+.add-btn {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    background-color: var(--nav-title-color);
+    color: white;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Style for the "Select Date Range" button specifically */
+.btn-date {
+    background-color: transparent;
+    border: 1px solid var(--sidebar-border);
+    color: var(--sidebar-text);
+}
+
+.btn-date:hover {
+    background-color: var(--sidebar-hover-bg);
+    color: var(--text-color);
+}
+
+/* =========================================
+   5. Vertical List Spacing
+   ========================================= */
+/* This ensures the vertical list doesn't touch the filters */
+.transaction-list-vertical {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+/* =========================================
+   6. Mobile Optimization
+   ========================================= */
+@media (max-width: 768px) {
+    .balance-stats {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    .controls-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .type-btns {
+        justify-content: space-between;
+    }
+}
